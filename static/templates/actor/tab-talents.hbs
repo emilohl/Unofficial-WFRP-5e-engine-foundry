@@ -1,0 +1,16 @@
+<section class="tab {{tab.cssClass}}" data-tab="talents" data-group="primary">
+  <table class="items">
+    <thead><tr><th>{{localize "WFRP5E.Sheet.Talents"}}</th><th>{{localize "WFRP5E.Talent.Taken"}}</th><th class="controls">
+      {{#if editable}}<a data-action="itemCreate" data-type="talent"><i class="fa-solid fa-plus"></i></a>{{/if}}</th></tr></thead>
+    <tbody>
+    {{#each talents as |t|}}
+    <tr class="item draggable" data-item-id="{{t.id}}">
+      <td><a class="rollable" data-action="itemChat"><img src="{{t.img}}" alt=""> {{t.name}}</a></td>
+      <td>{{t.system.taken}}{{#if @root.isCharacter}}{{#if t.system.multiple}} <a class="buy" data-action="buyAdvance" data-target="talent:{{t.id}}" data-tooltip="100 XP"><i class="fa-solid fa-circle-plus"></i></a>{{/if}}{{/if}}</td>
+      <td class="controls">{{> wfrp5e.itemControls}}</td>
+    </tr>
+    {{/each}}
+    </tbody>
+  </table>
+  {{> wfrp5e.itemList title="WFRP5E.Sheet.Traits" items=traits type="trait" detailField="rating" detailLabel="WFRP5E.Trait.Rating"}}
+</section>

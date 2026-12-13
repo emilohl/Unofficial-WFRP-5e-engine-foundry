@@ -1,0 +1,41 @@
+name: System Release
+
+# Run from the Actions tab ("Run workflow") after bumping "version" in system.json.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+
+      - name: Test and check
+        run: |
+          npm test
+          npm run check
+
+      - name: Build
+        run: npm run build
+
+      - name: Read version
+        run: echo "systemVersion=$(node -p "require('./dist/system.json').version")" >> "$GITHUB_ENV"
+
+      - name: Create release
+        uses: ncipollo/release-action@v1
+        with:
+          name: "v${{ env.systemVersion }}"
+          tag: "v${{ env.systemVersion }}"
+          allowUpdates: false
+          draft: false
+          prerelease: false
+          makeLatest: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+          artifacts: "./dist/system.json,./dist/system.zip"

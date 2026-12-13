@@ -1,0 +1,33 @@
+<section class="tab {{tab.cssClass}}" data-tab="magic" data-group="primary">
+  <div class="magic-header">
+    <span>{{localize "WFRP5E.Magic.Pool"}}: <input class="short" type="number" name="system.magic.channelled" value="{{system.magic.channelled}}"> SL</span>
+    {{#each channelSkills as |c|}}<button type="button" data-action="channel" data-wind="{{c.wind}}"><i class="fa-solid fa-wand-sparkles"></i> {{c.name}}</button>{{/each}}
+  </div>
+  <table class="items">
+    <thead><tr><th>{{localize "WFRP5E.Sheet.Spells"}}</th><th>CN</th><th>{{localize "WFRP5E.Spell.Range"}}</th><th>{{localize "WFRP5E.Spell.Target"}}</th><th>{{localize "WFRP5E.Spell.Duration"}}</th><th class="controls">
+      {{#if editable}}<a data-action="itemCreate" data-type="spell"><i class="fa-solid fa-plus"></i></a>{{/if}}</th></tr></thead>
+    <tbody>
+    {{#each spells as |s|}}
+    <tr class="item draggable" data-item-id="{{s.id}}">
+      <td><a class="rollable" data-action="useItem"><img src="{{s.img}}" alt=""> {{s.name}}</a> <span class="tag">{{s.system.lore}}</span></td>
+      <td class="num">{{s.system.cn}}</td><td>{{s.system.range}}</td><td>{{s.system.target}}</td><td>{{s.system.duration}}</td>
+      <td class="controls">{{> wfrp5e.itemControls}}</td>
+    </tr>
+    {{/each}}
+    </tbody>
+  </table>
+  {{#if isCharacter}}<p>{{localize "WFRP5E.Sheet.Sin"}}: <input class="short" type="number" name="system.sin.value" value="{{system.sin.value}}"></p>{{/if}}
+  <table class="items">
+    <thead><tr><th>{{localize "WFRP5E.Sheet.Prayers"}}</th><th>{{localize "WFRP5E.Spell.Range"}}</th><th>{{localize "WFRP5E.Spell.Target"}}</th><th>{{localize "WFRP5E.Spell.Duration"}}</th><th class="controls">
+      {{#if editable}}<a data-action="itemCreate" data-type="prayer"><i class="fa-solid fa-plus"></i></a>{{/if}}</th></tr></thead>
+    <tbody>
+    {{#each prayers as |p|}}
+    <tr class="item draggable" data-item-id="{{p.id}}">
+      <td><a class="rollable" data-action="useItem"><img src="{{p.img}}" alt=""> {{p.name}}</a> <span class="tag">{{p.system.type}}</span></td>
+      <td>{{p.system.range}}</td><td>{{p.system.target}}</td><td>{{p.system.duration}}</td>
+      <td class="controls">{{> wfrp5e.itemControls}}</td>
+    </tr>
+    {{/each}}
+    </tbody>
+  </table>
+</section>

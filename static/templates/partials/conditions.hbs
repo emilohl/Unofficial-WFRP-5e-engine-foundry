@@ -1,0 +1,12 @@
+<div class="conditions">
+  {{#each conditions as |c|}}
+  <div class="condition {{#if c.count}}active{{/if}}" data-tooltip="{{c.label}}">
+    <img src="{{c.img}}" alt="{{c.label}}">
+    <span class="label">{{c.label}}</span>
+    <a data-action="conditionRemove" data-condition="{{c.id}}"><i class="fa-solid fa-minus"></i></a>
+    <span class="count">{{c.count}}</span>
+    <a data-action="conditionAdd" data-condition="{{c.id}}"><i class="fa-solid fa-plus"></i></a>
+  </div>
+  {{/each}}
+  {{#if penaltyText}}<p class="hint">{{localize "WFRP5E.Sheet.ConditionPenalty"}}: {{penaltyText}} SL</p>{{/if}}
+</div>

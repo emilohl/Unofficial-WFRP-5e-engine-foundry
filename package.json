@@ -1,0 +1,20 @@
+{
+  "name": "foundry-wfrp5e",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Unofficial Foundry VTT v14 system for Warhammer Fantasy Roleplay 5th edition (rules engine only)",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "check": "node build/check.mjs",
+    "build": "node build/build-system.mjs",
+    "zip": "npm test && node build/check.mjs && node build/build-system.mjs --local"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "handlebars": "4.7.8"
+  }
+}

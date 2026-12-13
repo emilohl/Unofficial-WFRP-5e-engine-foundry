@@ -1,0 +1,22 @@
+<section class="tab {{tab.cssClass}}" data-tab="trappings" data-group="primary">
+  <div class="money">
+    <label>GC <input class="short" type="number" name="system.money.gc" value="{{system.money.gc}}"></label>
+    <label>SS <input class="short" type="number" name="system.money.ss" value="{{system.money.ss}}"></label>
+    <label>D <input class="short" type="number" name="system.money.d" value="{{system.money.d}}"></label>
+    <span class="enc {{#if (gt system.encumbrance.value system.encumbrance.max)}}over{{/if}}">{{localize "WFRP5E.Sheet.Encumbrance"}}: {{system.encumbrance.value}} / {{system.encumbrance.max}}</span>
+  </div>
+  <table class="items">
+    <thead><tr><th>{{localize "WFRP5E.Sheet.Trappings"}}</th><th>{{localize "WFRP5E.Item.Quantity"}}</th><th>{{localize "WFRP5E.Item.Enc"}}</th><th class="controls">
+      {{#if editable}}<a data-action="itemCreate" data-type="trapping"><i class="fa-solid fa-plus"></i></a>{{/if}}</th></tr></thead>
+    <tbody>
+    {{#each trappings as |t|}}
+    <tr class="item draggable" data-item-id="{{t.id}}">
+      <td><a class="rollable" data-action="itemChat"><img src="{{t.img}}" alt=""> {{t.name}}</a>
+        <a class="toggle {{#if t.system.worn}}on{{/if}}" data-action="itemToggle" data-field="worn" data-tooltip="WFRP5E.Sheet.Worn"><i class="fa-solid fa-shirt"></i></a></td>
+      <td class="num">{{t.system.quantity}}</td><td class="num">{{t.system.enc}}</td>
+      <td class="controls">{{> wfrp5e.itemControls}}</td>
+    </tr>
+    {{/each}}
+    </tbody>
+  </table>
+</section>

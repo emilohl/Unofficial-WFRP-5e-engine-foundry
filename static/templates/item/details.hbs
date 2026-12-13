@@ -1,0 +1,116 @@
+<section class="item-details">
+  <div class="grid-3">
+  {{#if isType.skill}}
+    <label>{{localize "WFRP5E.Sheet.Char"}} <select name="system.characteristic">{{selectOptions charOptions selected=system.characteristic localize=true}}</select></label>
+    <label>{{localize "WFRP5E.Sheet.Advances"}} <input type="number" name="system.advances" value="{{system.advances}}"></label>
+    <label>{{localize "WFRP5E.Sheet.Modifier"}} <input type="number" name="system.modifier" value="{{system.modifier}}"></label>
+    <label>{{localize "WFRP5E.Skill.Advanced"}} <input type="checkbox" name="system.advanced" {{checked system.advanced}}></label>
+    <label>{{localize "WFRP5E.Skill.Grouped"}} <input type="checkbox" name="system.grouped" {{checked system.grouped}}></label>
+    <label>{{localize "WFRP5E.Skill.Specialisation"}} <input type="text" name="system.specialisation" value="{{system.specialisation}}"></label>
+    <label class="wide">{{localize "WFRP5E.Skill.Specialisations"}} <input type="text" name="system.specialisations" value="{{lists.specialisations}}"></label>
+  {{/if}}
+  {{#if isType.talent}}
+    <label>{{localize "WFRP5E.Talent.Taken"}} <input type="number" name="system.taken" value="{{system.taken}}"></label>
+    <label>{{localize "WFRP5E.Talent.Multiple"}} <input type="checkbox" name="system.multiple" {{checked system.multiple}}></label>
+    <label>{{localize "WFRP5E.Talent.Tests"}} <input type="text" name="system.tests" value="{{system.tests}}"></label>
+  {{/if}}
+  {{#if isType.weapon}}
+    <label>{{localize "WFRP5E.Weapon.Kind"}} <select name="system.kind">{{selectOptions kindOptions selected=system.kind localize=true}}</select></label>
+    <label>{{localize "WFRP5E.Weapon.Group"}} <select name="system.group">{{selectOptions groupOptions selected=system.group}}</select></label>
+    <label>{{localize "WFRP5E.Weapon.Reach"}} <select name="system.reach">{{selectOptions reachOptions selected=system.reach}}</select></label>
+    <label>{{localize "WFRP5E.Weapon.Range"}} <input type="text" name="system.range" value="{{system.range}}"></label>
+    <label>+SB <input type="checkbox" name="system.damage.addSB" {{checked system.damage.addSB}}></label>
+    <label>{{localize "WFRP5E.Weapon.Damage"}} <input type="number" name="system.damage.value" value="{{system.damage.value}}"></label>
+    <label>{{localize "WFRP5E.Weapon.Damaged"}} <input type="number" name="system.damaged" value="{{system.damaged}}"></label>
+    <label>{{localize "WFRP5E.Weapon.TwoHanded"}} <input type="checkbox" name="system.twoHanded" {{checked system.twoHanded}}></label>
+    <label>{{localize "WFRP5E.Weapon.Offhand"}} <input type="checkbox" name="system.offhand" {{checked system.offhand}}></label>
+    <label>{{localize "WFRP5E.Weapon.SkillOverride"}} <input type="number" name="system.skillOverride" value="{{system.skillOverride}}"></label>
+    <label class="wide">{{localize "WFRP5E.Item.Qualities"}} <input type="text" name="system.qualities" value="{{lists.qualities}}"></label>
+    <label class="wide">{{localize "WFRP5E.Weapon.Ammunition"}} <input type="text" name="system.ammunition" value="{{system.ammunition}}"></label>
+  {{/if}}
+  {{#if isType.armour}}
+    <label>AP <input type="number" name="system.ap" value="{{system.ap}}"></label>
+    <label>{{localize "WFRP5E.Armour.Group"}} <input type="text" name="system.group" value="{{system.group}}"></label>
+    <label>{{localize "WFRP5E.Sheet.Worn"}} <input type="checkbox" name="system.worn" {{checked system.worn}}></label>
+    <div class="wide">{{localize "WFRP5E.Armour.Locations"}}:
+      {{#each locationChoices as |l|}}<label class="inline"><input type="checkbox" name="system.locationFlags.{{l.key}}" {{checked l.checked}}> {{localize l.label}}</label>{{/each}}</div>
+    <label class="wide">{{localize "WFRP5E.Item.Qualities"}} <input type="text" name="system.qualities" value="{{lists.qualities}}"></label>
+  {{/if}}
+  {{#if isType.spell}}
+    <label>{{localize "WFRP5E.Spell.Lore"}} <input type="text" name="system.lore" value="{{system.lore}}"></label>
+    <label>{{localize "WFRP5E.Spell.Type"}} <select name="system.type">{{selectOptions spellTypeOptions selected=system.type}}</select></label>
+    <label>CN <input type="number" name="system.cn" value="{{system.cn}}"></label>
+    <label>{{localize "WFRP5E.Spell.Range"}} <input type="text" name="system.range" value="{{system.range}}"></label>
+    <label>{{localize "WFRP5E.Spell.Target"}} <input type="text" name="system.target" value="{{system.target}}"></label>
+    <label>{{localize "WFRP5E.Spell.Duration"}} <input type="text" name="system.duration" value="{{system.duration}}"></label>
+    <label>{{localize "WFRP5E.Spell.MagicMissile"}} <input type="checkbox" name="system.magicMissile" {{checked system.magicMissile}}></label>
+    <label>{{localize "WFRP5E.Weapon.Damage"}} <input type="number" name="system.damage" value="{{system.damage}}"></label>
+    <label>{{localize "WFRP5E.Spell.Memorised"}} <input type="checkbox" name="system.memorised" {{checked system.memorised}}></label>
+  {{/if}}
+  {{#if isType.prayer}}
+    <label>{{localize "WFRP5E.Spell.Type"}} <select name="system.type">{{selectOptions prayerTypeOptions selected=system.type}}</select></label>
+    <label>{{localize "WFRP5E.Spell.Range"}} <input type="text" name="system.range" value="{{system.range}}"></label>
+    <label>{{localize "WFRP5E.Spell.Target"}} <input type="text" name="system.target" value="{{system.target}}"></label>
+    <label>{{localize "WFRP5E.Spell.Duration"}} <input type="text" name="system.duration" value="{{system.duration}}"></label>
+    <label class="wide">{{localize "WFRP5E.Prayer.Gods"}} <input type="text" name="system.gods" value="{{lists.gods}}"></label>
+  {{/if}}
+  {{#if isType.trait}}
+    <label>{{localize "WFRP5E.Trait.Rating"}} <input type="text" name="system.rating" value="{{system.rating}}"></label>
+  {{/if}}
+  {{#if isType.critical}}
+    <label>{{localize "WFRP5E.Sheet.Location"}} <select name="system.location">{{selectOptions hitLocationOptions selected=system.location localize=true}}</select></label>
+    <label>{{localize "WFRP5E.Sheet.Wounds"}} <input type="number" name="system.wounds" value="{{system.wounds}}"></label>
+    <label>{{localize "WFRP5E.Critical.Healed"}} <input type="checkbox" name="system.healed" {{checked system.healed}}></label>
+  {{/if}}
+  {{#if isType.injury}}
+    <label>{{localize "WFRP5E.Sheet.Location"}} <input type="text" name="system.location" value="{{system.location}}"></label>
+    <label>{{localize "WFRP5E.Injury.Permanent"}} <input type="checkbox" name="system.permanent" {{checked system.permanent}}></label>
+  {{/if}}
+  {{#if isType.mutation}}
+    <label>{{localize "WFRP5E.Mutation.Kind"}} <select name="system.kind">{{selectOptions mutationOptions selected=system.kind localize=true}}</select></label>
+  {{/if}}
+  {{#if isType.disease}}
+    <label>{{localize "WFRP5E.Disease.Contraction"}} <input type="text" name="system.contraction" value="{{system.contraction}}"></label>
+    <label>{{localize "WFRP5E.Disease.Incubation"}} <input type="text" name="system.incubation" value="{{system.incubation}}"></label>
+    <label>{{localize "WFRP5E.Spell.Duration"}} <input type="text" name="system.duration" value="{{system.duration}}"></label>
+    <label class="wide">{{localize "WFRP5E.Disease.Symptoms"}} <input type="text" name="system.symptoms" value="{{lists.symptoms}}"></label>
+  {{/if}}
+  {{#if isType.species}}
+    {{#each system.characteristics as |v k|}}<label>{{localize (concat "WFRP5E.CharAbbr." k)}} 2d10+<input type="number" name="system.characteristics.{{k}}" value="{{v}}"></label>{{/each}}
+    <label>{{localize "WFRP5E.Sheet.Movement"}} <input type="number" name="system.movement" value="{{system.movement}}"></label>
+    <label>{{localize "WFRP5E.Sheet.Fate"}} <input type="number" name="system.fate" value="{{system.fate}}"></label>
+    <label>{{localize "WFRP5E.Sheet.Fortune"}} <input type="number" name="system.fortune" value="{{system.fortune}}"></label>
+    <label class="wide">{{localize "WFRP5E.Sheet.Talents"}} <input type="text" name="system.talents" value="{{lists.talents}}"></label>
+  {{/if}}
+  {{#if isType.career}}
+    <label>{{localize "WFRP5E.Career.Class"}} <input type="text" name="system.class" value="{{system.class}}"></label>
+    <label>{{localize "WFRP5E.Career.Level"}} <input type="number" name="system.level" value="{{system.level}}" min="1" max="4"></label>
+    <label>{{localize "WFRP5E.Career.Current"}} <input type="checkbox" name="system.current" {{checked system.current}}></label>
+    <label class="wide">{{localize "WFRP5E.Career.Species"}} <input type="text" name="system.species" value="{{lists.species}}"></label>
+  {{/if}}
+  {{#if (or isType.trapping isType.weapon isType.armour)}}
+    <label>{{localize "WFRP5E.Item.Quantity"}} <input type="number" name="system.quantity" value="{{system.quantity}}"></label>
+    <label>{{localize "WFRP5E.Item.Enc"}} <input type="number" name="system.enc" value="{{system.enc}}"></label>
+    <label>{{localize "WFRP5E.Item.Availability"}} <input type="text" name="system.availability" value="{{system.availability}}"></label>
+    <label>{{localize "WFRP5E.Item.Price"}} <input class="short" type="number" name="system.price.gc" value="{{system.price.gc}}">GC
+      <input class="short" type="number" name="system.price.ss" value="{{system.price.ss}}">/<input class="short" type="number" name="system.price.d" value="{{system.price.d}}"></label>
+  {{/if}}
+  {{#if isType.trapping}}
+    <label>{{localize "WFRP5E.Trapping.Category"}} <input type="text" name="system.category" value="{{system.category}}"></label>
+    <label>{{localize "WFRP5E.Sheet.Worn"}} <input type="checkbox" name="system.worn" {{checked system.worn}}></label>
+  {{/if}}
+  </div>
+  {{#if isType.career}}
+  <p><em>{{system.summary}}</em></p>
+  {{#each careerLevels as |l|}}
+  <div class="career-level {{#if l.current}}reached{{/if}}">
+    <h4>{{l.n}}. {{l.title}} — {{localize (concat "WFRP5E.Status." l.status.tier)}} {{l.status.standing}} <span class="hint">({{l.scheme}})</span></h4>
+    <p><strong>{{localize "WFRP5E.Sheet.Skills"}}:</strong> {{#each l.skills}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+    <p><strong>{{localize "WFRP5E.Sheet.Talents"}}:</strong> {{#each l.talents}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+    <p><strong>{{localize "WFRP5E.Sheet.Trappings"}}:</strong> {{#each l.trappings}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+  </div>
+  {{/each}}
+  {{/if}}
+  <h3>{{localize "WFRP5E.Sheet.Description"}}</h3>
+  <prose-mirror name="system.description" value="{{system.description}}" toggled>{{{descriptionHTML}}}</prose-mirror>
+</section>

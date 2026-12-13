@@ -1,0 +1,9 @@
+<header class="sheet-header">
+  <img class="profile" src="{{item.img}}" data-edit="img" data-action="editImage" alt="{{item.name}}">
+  <div class="header-fields">
+    <input class="name" type="text" name="name" value="{{item.name}}">
+    <div class="header-row"><span class="tag">{{localize (concat "TYPES.Item." type)}}</span>
+      {{#if system.page}}<span class="hint">{{localize "WFRP5E.Item.Page"}} {{system.page}}</span>{{/if}}
+      <a data-action="toChat" data-tooltip="WFRP5E.Sheet.ToChat"><i class="fa-solid fa-comment"></i></a></div>
+  </div>
+</header>

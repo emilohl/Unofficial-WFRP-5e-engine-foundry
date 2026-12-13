@@ -1,0 +1,34 @@
+<header class="sheet-header">
+  <img class="profile" src="{{actor.img}}" data-edit="img" data-action="editImage" alt="{{actor.name}}">
+  <div class="header-fields">
+    <input class="name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'WFRP5E.Sheet.Name'}}">
+    {{#if isCharacter}}
+    <div class="header-row">
+      <label>{{localize "WFRP5E.Sheet.Species"}} <input type="text" name="system.details.species" value="{{system.details.species}}"></label>
+      <label>{{localize "WFRP5E.Sheet.Career"}} <span class="value">{{#if career}}{{career.title}} ({{career.item.name}}){{else}}—{{/if}}</span></label>
+      <label>{{localize "WFRP5E.Sheet.Status"}}
+        <select name="system.status.tier">{{selectOptions config.statusTiers selected=system.status.tier localize=true}}</select>
+        <input class="short" type="number" name="system.status.standing" value="{{system.status.standing}}">
+      </label>
+    </div>
+    {{else}}
+    <div class="header-row">
+      <label>{{localize "WFRP5E.Sheet.Category"}} <input type="text" name="system.category" value="{{system.category}}"></label>
+      <label>{{localize "WFRP5E.Sheet.Size"}} <input type="text" name="system.details.size" value="{{system.details.size}}"></label>
+    </div>
+    {{/if}}
+    <div class="header-row resources">
+      <label class="wounds">{{localize "WFRP5E.Sheet.Wounds"}}
+        <input class="short" type="number" name="system.wounds.value" value="{{system.wounds.value}}"> / {{system.wounds.max}}
+      </label>
+      {{#if isCharacter}}
+      <label>{{localize "WFRP5E.Sheet.Fate"}} <input class="short" type="number" name="system.fate.value" value="{{system.fate.value}}"></label>
+      <label>{{localize "WFRP5E.Sheet.Fortune"}} <input class="short" type="number" name="system.fortune.value" value="{{system.fortune.value}}">/<input class="short" type="number" name="system.fortune.max" value="{{system.fortune.max}}"></label>
+      {{/if}}
+      <label>{{localize "WFRP5E.Sheet.Movement"}} <input class="short" type="number" name="system.movement.value" value="{{system.movement.value}}">
+        <span class="hint">({{system.movement.yards.walk}}/{{system.movement.yards.run}} yd)</span></label>
+      <a class="momentum {{#if system.momentum}}active{{/if}}" data-action="momentum" data-tooltip="WFRP5E.Sheet.MomentumHint">
+        <i class="fa-solid fa-bolt"></i> {{localize "WFRP5E.Sheet.Momentum"}}</a>
+    </div>
+  </div>
+</header>

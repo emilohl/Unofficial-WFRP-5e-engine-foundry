@@ -1,0 +1,18 @@
+<section class="tab {{tab.cssClass}}" data-tab="notes" data-group="primary">
+  <div class="grid-2">
+    <label>{{localize "WFRP5E.Sheet.PersonalAmbition"}} <input type="text" name="system.ambitions.personal" value="{{system.ambitions.personal}}"></label>
+    <label>{{localize "WFRP5E.Sheet.PartyAmbition"}} <input type="text" name="system.ambitions.party" value="{{system.ambitions.party}}"></label>
+    <label>{{localize "WFRP5E.Sheet.Age"}} <input type="text" name="system.appearance.age" value="{{system.appearance.age}}"></label>
+    <label>{{localize "WFRP5E.Sheet.Height"}} <input type="text" name="system.appearance.height" value="{{system.appearance.height}}"></label>
+    <label>{{localize "WFRP5E.Sheet.Eyes"}} <input type="text" name="system.appearance.eyes" value="{{system.appearance.eyes}}"></label>
+    <label>{{localize "WFRP5E.Sheet.Hair"}} <input type="text" name="system.appearance.hair" value="{{system.appearance.hair}}"></label>
+  </div>
+  {{> wfrp5e.itemList title="WFRP5E.Sheet.Mutations" items=mutations type="mutation" detailField="kind" detailLabel="WFRP5E.Mutation.Kind"}}
+  {{> wfrp5e.itemList title="WFRP5E.Sheet.Diseases" items=diseases type="disease"}}
+  <h3>{{localize "WFRP5E.Sheet.Biography"}}</h3>
+  <prose-mirror name="system.details.biography" value="{{system.details.biography}}" toggled>{{{biographyHTML}}}</prose-mirror>
+  {{#if isGM}}
+  <h3>{{localize "WFRP5E.Sheet.GMNotes"}}</h3>
+  <prose-mirror name="system.details.gmNotes" value="{{system.details.gmNotes}}" toggled>{{{gmNotesHTML}}}</prose-mirror>
+  {{/if}}
+</section>

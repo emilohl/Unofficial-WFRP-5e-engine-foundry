@@ -1,0 +1,19 @@
+<div class="wfrp5e chat-card test-card {{#if test.success}}success{{else}}failure{{/if}}">
+  <div class="test-line">
+    <span class="target">{{localize "WFRP5E.Chat.Target"}} {{target}}</span>
+    <span class="roll">{{localize "WFRP5E.Chat.Rolled"}} {{roll}}{{#if reversed}} → {{final}}{{/if}}</span>
+  </div>
+  <div class="sl-line"><span class="sl">{{slText}} SL</span> <span class="outcome">{{outcomeLabel}}</span>
+    {{#if test.critical}}<span class="tag crit">{{localize "WFRP5E.Chat.Critical"}}</span>{{/if}}
+    {{#if test.fumble}}<span class="tag fumble">{{localize "WFRP5E.Chat.FumbleTag"}}</span>{{/if}}
+  </div>
+  {{#if modifierParts.length}}<div class="mods">{{#each modifierParts}}<span>{{this}}</span>{{/each}}</div>{{/if}}
+  {{#if advantage}}<div class="mods"><span>{{localize "WFRP5E.Dialog.Advantage"}} {{advantage}}</span>{{#if disadvantage}}<span>{{localize "WFRP5E.Dialog.Disadvantage"}} {{disadvantage}}</span>{{/if}}</div>
+  {{else if disadvantage}}<div class="mods"><span>{{localize "WFRP5E.Dialog.Disadvantage"}} {{disadvantage}}</span></div>{{/if}}
+  {{#if hit}}<div class="hit"><i class="fa-solid fa-crosshairs"></i> {{hit.locationLabel}} · {{localize "WFRP5E.Weapon.Damage"}} {{hit.damage}}</div>{{/if}}
+  {{#if notes.length}}<ul class="notes">{{#each notes}}<li>{{{this}}}</li>{{/each}}</ul>{{/if}}
+  <div class="buttons">
+    {{#each buttons as |b|}}<button type="button" data-wfrp-action="{{b.action}}" data-payload="{{wfrpJson b.data}}"><i class="fa-solid {{b.icon}}"></i> {{b.label}}</button>{{/each}}
+    <button type="button" class="fortune" data-wfrp-action="reroll"><i class="fa-solid fa-clover"></i> {{localize "WFRP5E.Chat.FortuneReroll"}}</button>
+  </div>
+</div>

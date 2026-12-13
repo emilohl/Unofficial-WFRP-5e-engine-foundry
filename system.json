@@ -1,0 +1,141 @@
+{
+  "id": "wfrp5e-local",
+  "type": "system",
+  "title": "WFRP 5e (local)",
+  "description": "Unofficial game system for Warhammer Fantasy Roleplay Fifth Edition: Tests with SL, Advantage/Disadvantage, opposed combat, Momentum, Wounds and Critical Wounds, Conditions, magic, prayers, corruption and advancement. Rules engine only — compendium content is not included.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371"
+  },
+  "authors": [
+    {
+      "name": "Local build"
+    }
+  ],
+  "license": "LICENSE",
+  "url": "https://github.com/emilohl/WHRP-5e-engine-foundry",
+  "manifest": "https://github.com/emilohl/WHRP-5e-engine-foundry/releases/latest/download/system.json",
+  "download": "https://github.com/emilohl/WHRP-5e-engine-foundry/releases/latest/download/system.zip",
+  "esmodules": [
+    "wfrp5e.mjs"
+  ],
+  "styles": [
+    "styles/wfrp5e.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": {
+        "htmlFields": [
+          "details.biography",
+          "details.gmNotes"
+        ]
+      },
+      "npc": {
+        "htmlFields": [
+          "details.biography",
+          "details.gmNotes"
+        ]
+      },
+      "creature": {
+        "htmlFields": [
+          "details.biography",
+          "details.gmNotes"
+        ]
+      }
+    },
+    "Item": {
+      "skill": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "talent": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "career": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "species": {
+        "htmlFields": [
+          "description",
+          "skills",
+          "extra"
+        ]
+      },
+      "weapon": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "armour": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "trapping": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "spell": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "prayer": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "trait": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "quality": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "critical": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "injury": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "disease": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "mutation": {
+        "htmlFields": [
+          "description"
+        ]
+      }
+    }
+  },
+  "grid": {
+    "distance": 2,
+    "units": "yd"
+  },
+  "primaryTokenAttribute": "wounds",
+  "initiative": "1d10 + @characteristics.i.bonus",
+  "socket": true
+}

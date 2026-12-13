@@ -1,0 +1,21 @@
+<section class="tab {{tab.cssClass}}" data-tab="main" data-group="primary">
+  {{> wfrp5e.characteristics}}
+  <div class="grid-2">
+    <div>
+      <h3>{{localize "WFRP5E.Sheet.Conditions"}}</h3>
+      {{> wfrp5e.conditions}}
+    </div>
+    <div>
+      <h3>{{localize "WFRP5E.Sheet.Armour"}}</h3>
+      <table class="hit-locations">
+        {{#each hitLocations as |l|}}<tr><td>{{l.label}}</td><td class="num">{{l.ap}} AP</td></tr>{{/each}}
+      </table>
+      <p>{{localize "WFRP5E.Sheet.TB"}}: {{system.characteristics.t.bonus}} · {{localize "WFRP5E.Sheet.Encumbrance"}}: {{system.encumbrance.value}} / {{system.encumbrance.max}}</p>
+      <p>{{localize "WFRP5E.Sheet.Corruption"}}: <input class="short" type="number" name="system.corruption.value" value="{{system.corruption.value}}"> / {{system.corruption.threshold}}
+        <a data-action="corruptionTest" data-strength="minor" data-tooltip="WFRP5E.Corruption.minor"><i class="fa-solid fa-skull"></i>1</a>
+        <a data-action="corruptionTest" data-strength="moderate" data-tooltip="WFRP5E.Corruption.moderate"><i class="fa-solid fa-skull"></i>2</a>
+        <a data-action="corruptionTest" data-strength="major" data-tooltip="WFRP5E.Corruption.major"><i class="fa-solid fa-skull"></i>3</a></p>
+    </div>
+  </div>
+  {{> wfrp5e.weapons}}
+</section>

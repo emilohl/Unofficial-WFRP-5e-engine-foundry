@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.DS_Store
+# Local working notes (plans, paths on this machine) stay out of the public repo
+tasks/
+# Book content never goes in this repo — it lives in the private content module
+packs/
+packs-src/
+extract/
+*.pdf
+# Claude Code's per-folder write tracking
+.claude/

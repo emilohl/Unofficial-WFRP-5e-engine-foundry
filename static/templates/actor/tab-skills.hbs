@@ -1,0 +1,18 @@
+<section class="tab {{tab.cssClass}}" data-tab="skills" data-group="primary">
+  <p class="hint">{{localize "WFRP5E.Sheet.SkillsHint"}}</p>
+  <table class="items skills">
+    <thead><tr><th>{{localize "WFRP5E.Sheet.Skill"}}</th><th>{{localize "WFRP5E.Sheet.Char"}}</th><th>{{localize "WFRP5E.Sheet.Adv"}}</th><th>{{localize "WFRP5E.Sheet.Value"}}</th><th class="controls">
+      {{#if editable}}<a data-action="itemCreate" data-type="skill"><i class="fa-solid fa-plus"></i></a>{{/if}}</th></tr></thead>
+    <tbody>
+    {{#each skills as |s|}}
+    <tr class="item draggable {{#if s.career}}career{{/if}} {{#unless s.usable}}untrained{{/unless}}" data-item-id="{{s.item.id}}">
+      <td><a class="rollable" data-action="rollSkill">{{s.item.name}}</a>{{#unless s.basic}} <span class="tag">{{localize "WFRP5E.Skill.Advanced"}}</span>{{/unless}}</td>
+      <td>{{s.char}}</td>
+      <td>{{s.advances}}{{#if @root.isCharacter}}{{#if s.cost}} <a class="buy" data-action="buyAdvance" data-target="skill:{{s.item.id}}" data-tooltip="{{s.cost}} XP"><i class="fa-solid fa-circle-plus"></i></a>{{/if}}{{/if}}</td>
+      <td class="num"><a class="rollable" data-action="rollSkill">{{s.value}}</a></td>
+      <td class="controls">{{> wfrp5e.itemControls}}</td>
+    </tr>
+    {{/each}}
+    </tbody>
+  </table>
+</section>

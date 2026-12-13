@@ -1,0 +1,21 @@
+<section class="tab {{tab.cssClass}}" data-tab="combat" data-group="primary">
+  {{> wfrp5e.weapons}}
+  <table class="items armour">
+    <thead><tr><th>{{localize "WFRP5E.Sheet.Armour"}}</th><th>{{localize "WFRP5E.Armour.Locations"}}</th><th>AP</th><th>{{localize "WFRP5E.Item.Qualities"}}</th><th class="controls">
+      {{#if editable}}<a data-action="itemCreate" data-type="armour"><i class="fa-solid fa-plus"></i></a>{{/if}}</th></tr></thead>
+    <tbody>
+    {{#each armour as |a|}}
+    <tr class="item draggable" data-item-id="{{a.id}}">
+      <td><a class="rollable" data-action="itemChat"><img src="{{a.img}}" alt=""> {{a.name}}</a>
+        <a class="toggle {{#if a.system.worn}}on{{/if}}" data-action="itemToggle" data-field="worn" data-tooltip="WFRP5E.Sheet.Worn"><i class="fa-solid fa-shirt"></i></a></td>
+      <td>{{#each a.system.locations}}{{localize (concat "WFRP5E.ArmourLocation." this)}}{{#unless @last}}, {{/unless}}{{/each}}</td>
+      <td class="num">{{a.system.ap}}</td>
+      <td>{{#each a.system.qualities}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</td>
+      <td class="controls">{{> wfrp5e.itemControls}}</td>
+    </tr>
+    {{/each}}
+    </tbody>
+  </table>
+  {{> wfrp5e.itemList title="WFRP5E.Sheet.Criticals" items=criticals type="critical" detailField="location" detailLabel="WFRP5E.Sheet.Location"}}
+  {{> wfrp5e.itemList title="WFRP5E.Sheet.Injuries" items=injuries type="injury" detailField="location" detailLabel="WFRP5E.Sheet.Location"}}
+</section>

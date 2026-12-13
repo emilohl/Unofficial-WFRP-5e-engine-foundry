@@ -1,0 +1,12 @@
+<table class="characteristics">
+  <thead><tr><th></th>{{#each characteristics as |c|}}<th class="{{#if c.career}}career{{/if}}"><a data-action="rollChar" data-key="{{c.key}}">{{localize c.label}}</a></th>{{/each}}</tr></thead>
+  <tbody>
+    <tr><td>{{localize "WFRP5E.Sheet.Initial"}}</td>{{#each characteristics as |c|}}<td><input type="number" name="system.characteristics.{{c.key}}.initial" value="{{c.initial}}"></td>{{/each}}</tr>
+    {{#if @root.isCharacter}}
+    <tr><td>{{localize "WFRP5E.Sheet.Advances"}}</td>{{#each characteristics as |c|}}<td><input type="number" name="system.characteristics.{{c.key}}.advances" value="{{c.advances}}">
+      {{#if c.cost}}<a class="buy" data-action="buyAdvance" data-target="char:{{c.key}}" data-tooltip="{{c.cost}} XP"><i class="fa-solid fa-circle-plus"></i></a>{{/if}}</td>{{/each}}</tr>
+    {{/if}}
+    <tr><td>{{localize "WFRP5E.Sheet.Modifier"}}</td>{{#each characteristics as |c|}}<td><input type="number" name="system.characteristics.{{c.key}}.modifier" value="{{c.modifier}}"></td>{{/each}}</tr>
+    <tr class="current"><td>{{localize "WFRP5E.Sheet.Current"}}</td>{{#each characteristics as |c|}}<td><a data-action="rollChar" data-key="{{c.key}}">{{c.value}}</a> <span class="bonus">({{c.bonus}})</span></td>{{/each}}</tr>
+  </tbody>
+</table>

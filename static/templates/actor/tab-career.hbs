@@ -1,0 +1,36 @@
+<section class="tab {{tab.cssClass}}" data-tab="career" data-group="primary">
+  <div class="xp">
+    <label>{{localize "WFRP5E.XP.Total"}} <input class="short" type="number" name="system.xp.total" value="{{system.xp.total}}"></label>
+    <label>{{localize "WFRP5E.XP.Spent"}} <input class="short" type="number" name="system.xp.spent" value="{{system.xp.spent}}"></label>
+    <span>{{localize "WFRP5E.XP.Current"}}: <strong>{{system.xp.current}}</strong></span>
+  </div>
+  {{#if career}}
+  <h3>{{career.item.name}} — {{career.title}}
+    <a data-action="careerLevel" data-delta="-1"><i class="fa-solid fa-circle-minus"></i></a>
+    {{localize "WFRP5E.Career.Level"}} {{career.level}}
+    <a data-action="careerLevel" data-delta="1"><i class="fa-solid fa-circle-plus"></i></a></h3>
+  <p class="hint">{{localize "WFRP5E.Career.Hint"}}</p>
+  {{#each career.levels as |l|}}
+  <div class="career-level {{#if l.reached}}reached{{/if}}">
+    <h4>{{l.n}}. {{l.title}} — {{localize (concat "WFRP5E.Status." l.status.tier)}} {{l.status.standing}}</h4>
+    <p><strong>{{localize "WFRP5E.Sheet.Skills"}}:</strong> {{#each l.skills}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+    <p><strong>{{localize "WFRP5E.Sheet.Talents"}}:</strong> {{#each l.talents}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+    <p><strong>{{localize "WFRP5E.Sheet.Trappings"}}:</strong> {{#each l.trappings}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+  </div>
+  {{/each}}
+  {{else}}
+  <p class="hint">{{localize "WFRP5E.Career.DropHint"}}</p>
+  {{/if}}
+  <table class="items">
+    <thead><tr><th>{{localize "WFRP5E.Sheet.Careers"}}</th><th>{{localize "WFRP5E.Career.Level"}}</th><th class="controls"></th></tr></thead>
+    <tbody>
+    {{#each careers as |c|}}
+    <tr class="item draggable" data-item-id="{{c.id}}">
+      <td><a class="rollable" data-action="itemChat">{{c.name}}</a> {{#if c.system.current}}<span class="tag">{{localize "WFRP5E.Career.Current"}}</span>{{else}}<a data-action="careerCurrent" data-tooltip="WFRP5E.Career.MakeCurrent"><i class="fa-solid fa-star"></i></a>{{/if}}</td>
+      <td class="num">{{c.system.level}}</td>
+      <td class="controls">{{> wfrp5e.itemControls}}</td>
+    </tr>
+    {{/each}}
+    </tbody>
+  </table>
+</section>

@@ -1,0 +1,376 @@
+{
+  "TYPES": {
+    "Actor": {
+      "character": "Character",
+      "npc": "NPC",
+      "creature": "Creature"
+    },
+    "Item": {
+      "skill": "Skill",
+      "talent": "Talent",
+      "career": "Career",
+      "species": "Species",
+      "weapon": "Weapon",
+      "armour": "Armour",
+      "trapping": "Trapping",
+      "spell": "Spell",
+      "prayer": "Prayer",
+      "trait": "Creature Trait",
+      "quality": "Quality/Flaw",
+      "critical": "Critical Wound",
+      "injury": "Injury",
+      "disease": "Disease",
+      "mutation": "Mutation"
+    }
+  },
+  "WFRP5E": {
+    "SheetCharacter": "WFRP 5e Character Sheet",
+    "SheetNpc": "WFRP 5e NPC Sheet",
+    "SheetItem": "WFRP 5e Item Sheet",
+    "Char": {
+      "ws": "Weapon Skill",
+      "bs": "Ballistic Skill",
+      "s": "Strength",
+      "t": "Toughness",
+      "i": "Initiative",
+      "ag": "Agility",
+      "dex": "Dexterity",
+      "int": "Intelligence",
+      "wp": "Willpower",
+      "fel": "Fellowship"
+    },
+    "CharAbbr": {
+      "ws": "WS",
+      "bs": "BS",
+      "s": "S",
+      "t": "T",
+      "i": "I",
+      "ag": "Ag",
+      "dex": "Dex",
+      "int": "Int",
+      "wp": "WP",
+      "fel": "Fel"
+    },
+    "Difficulty": {
+      "veryEasy": "Very Easy",
+      "easy": "Easy",
+      "average": "Average",
+      "challenging": "Challenging",
+      "difficult": "Difficult",
+      "hard": "Hard",
+      "veryHard": "Very Hard"
+    },
+    "Outcome": {
+      "astoundingSuccess": "Astounding Success",
+      "impressiveSuccess": "Impressive Success",
+      "success": "Success",
+      "marginalSuccess": "Marginal Success",
+      "marginalFailure": "Marginal Failure",
+      "failure": "Failure",
+      "impressiveFailure": "Impressive Failure",
+      "astoundingFailure": "Astounding Failure"
+    },
+    "Location": {
+      "head": "Head",
+      "lArm": "Left Arm",
+      "rArm": "Right Arm",
+      "body": "Body",
+      "lLeg": "Left Leg",
+      "rLeg": "Right Leg"
+    },
+    "ArmourLocation": {
+      "head": "Head",
+      "arms": "Arms",
+      "body": "Body",
+      "legs": "Legs"
+    },
+    "Status": {
+      "brass": "Brass",
+      "silver": "Silver",
+      "gold": "Gold"
+    },
+    "Condition": {
+      "ablaze": "Ablaze",
+      "besmirched": "Besmirched",
+      "bleeding": "Bleeding",
+      "blinded": "Blinded",
+      "broken": "Broken",
+      "deafened": "Deafened",
+      "entangled": "Entangled",
+      "fatigued": "Fatigued",
+      "poisoned": "Poisoned",
+      "prone": "Prone",
+      "stunned": "Stunned",
+      "surprised": "Surprised",
+      "unconscious": "Unconscious"
+    },
+    "Corruption": {
+      "minor": "Minor Corruption",
+      "moderate": "Moderate Corruption",
+      "major": "Major Corruption",
+      "Which": "Resist with which Skill?"
+    },
+    "Tab": {
+      "main": "Main",
+      "skills": "Skills",
+      "talents": "Talents",
+      "combat": "Combat",
+      "trappings": "Trappings",
+      "magic": "Magic & Religion",
+      "career": "Career & XP",
+      "notes": "Notes"
+    },
+    "Table": {
+      "minorMiscast": "Minor Miscast",
+      "misfire": "Misfire!",
+      "oops": "Oops!"
+    },
+    "Dialog": {
+      "Roll": "Roll",
+      "Skill": "Skill",
+      "Difficulty": "Difficulty",
+      "SLModifier": "SL modifier",
+      "Advantage": "Advantage",
+      "Disadvantage": "Disadvantage",
+      "Conditions": "Conditions",
+      "ExtraAdvantage": "Extra (Dis)Advantage",
+      "SpendFortune": "Spend Fortune for Advantage",
+      "MomentumHint": "You have Momentum: Melee Tests gain Advantage automatically."
+    },
+    "Note": {
+      "MomentumAdvantage": "Momentum: Advantage on Melee Tests (p168).",
+      "FortuneAdvantage": "Fortune spent: Advantage (p133).",
+      "Offhand": "Off-hand weapon: −2 SL (p167).",
+      "UntrainedMelee": "No Advances in this Weapon Group: Testing Weapon Skill, the weapon's Qualities do not apply (p166).",
+      "UntrainedRanged": "No Advances in this Weapon Group: Testing Ballistic Skill at least Difficult (p166).",
+      "Impale": "Impale: roll divisible by 10 — Critical Hit.",
+      "ArmourCasting": "Armour repels the Winds: {n} SL (p237).",
+      "Channelled": "Channelled power: +{n} SL.",
+      "Sin": "Sin Points: {n} — Wrath if the units die ≤ {n}."
+    },
+    "Chat": {
+      "Target": "Target",
+      "Rolled": "Rolled",
+      "Critical": "Critical",
+      "FumbleTag": "Fumble",
+      "FortuneReroll": "Reroll (Fortune)",
+      "AwaitingDefence": "Awaiting defence from {name}.",
+      "Defend": "Defend",
+      "DefendRanged": "Oppose (Point Blank / Engaged)",
+      "NoDefence": "No defence",
+      "DefenceAgainst": "Defence against {name}",
+      "OpposedResult": "{winner} wins the Opposed Test by {sl} SL ({a} vs {d}).",
+      "Hit": "Hit: {location}, Damage {damage}.",
+      "Missed": "{name} misses.",
+      "ApplyDamageTo": "Apply {n} Damage to {name}",
+      "MomentumTo": "Momentum: {name}.",
+      "CriticalHit": "Critical Hit! Roll a Critical Wound on a random location (p171).",
+      "AttackerCritical": "The attack was a Critical Hit: also roll a Critical Wound (random location).",
+      "RollCritical": "Roll Critical Wound",
+      "Fumble": "Fumble! Drop your weapon, or roll on the Oops! Table (p165).",
+      "Misfire": "Misfire! Roll on the Misfire Table (p165).",
+      "CritLocation": "Critical Hit location: {location}",
+      "Reduction": "TB + AP",
+      "Undamaging": "Undamaging (AP doubled, no minimum)",
+      "UndamagingCrit": "Undamaging: roll twice on the Critical Wound table and use the lower result (p167).",
+      "WoundsLeft": "Wounds remaining",
+      "CriticalWound": "Critical Wound!",
+      "CorruptionGained": "{name} gains {n} Corruption (total {total}).",
+      "CorruptionThreshold": "Corruption exceeds WPB + TB: make a Challenging Endurance Test or mutate (p188).",
+      "RoundEnd": "End of Round {round}",
+      "RoundLoss": "{name} loses {n} Wounds from {condition}.",
+      "RoundLossZero": "{name} is at 0 Wounds ({condition}): make a Challenging Endurance Test or fall Unconscious.",
+      "ConditionRemoved": "Removed {n} × {condition}."
+    },
+    "Magic": {
+      "Cast": "Cast",
+      "Pool": "Channelled power",
+      "Success": "Spell cast: {total} SL vs CN {cn}.",
+      "Failure": "The Spell fails: {total} SL vs CN {cn}.",
+      "Overcast": "Overcast available: {n} SL (Overcast Table, p236).",
+      "CriticalCasting": "Critical Casting! Roll a Minor Miscast and choose one: Critical Damage, Unstoppable Force, or Total Power — the Spell is cast, Overcast up to {n} SL (p235).",
+      "CriticalDamageOption": "Critical Damage option: the Spell also inflicts a Critical Wound at the struck location.",
+      "ChannelFumble": "Fumbled channelling: lose {n} SL and roll a Minor Miscast (+10 per SL lost).",
+      "MiscastOverflow": "Minor Miscast roll above 100: the excess goes to the Major Miscast Table (p238).",
+      "WrongWind": "Channelled power belongs to {wind} and does not help this Spell (p236)."
+    },
+    "Religion": {
+      "Pray": "Pray",
+      "Manifests": "Your god answers: the prayer manifests.",
+      "Refused": "Your god does not listen.",
+      "BlessingBenefits": "Blessing extras: {n} × (+6 yards, +1 target, or +6 Rounds).",
+      "Wrath": "Wrath of the Gods! (p218)",
+      "RollWrath": "Roll Wrath (+{n})"
+    },
+    "Sheet": {
+      "Name": "Name",
+      "Species": "Species",
+      "Career": "Career",
+      "Status": "Status",
+      "Category": "Category",
+      "Size": "Size",
+      "Wounds": "Wounds",
+      "Fate": "Fate",
+      "Fortune": "Fortune",
+      "Movement": "Movement",
+      "Momentum": "Momentum",
+      "MomentumHint": "Gained by winning an Opposed Melee Test; lost on failing one, taking Damage or gaining a Condition (p168).",
+      "Initial": "Initial",
+      "Advances": "Advances",
+      "Modifier": "Modifier",
+      "Current": "Current",
+      "Conditions": "Conditions",
+      "ConditionPenalty": "Condition penalty",
+      "Armour": "Armour",
+      "TB": "Toughness Bonus",
+      "Encumbrance": "Encumbrance",
+      "Corruption": "Corruption",
+      "Skill": "Skill",
+      "Skills": "Skills",
+      "Char": "Char.",
+      "Adv": "Adv.",
+      "Value": "Value",
+      "SkillsHint": "Click a Skill to Test it (Shift-click skips the dialog). Highlighted Skills belong to your current Career. ⊕ buys an Advance with XP.",
+      "Talents": "Talents",
+      "Traits": "Creature Traits",
+      "Weapons": "Weapons",
+      "Criticals": "Critical Wounds",
+      "Injuries": "Injuries",
+      "Location": "Location",
+      "Trappings": "Trappings",
+      "Spells": "Spells",
+      "Prayers": "Prayers",
+      "Sin": "Sin Points",
+      "Careers": "Careers",
+      "Mutations": "Mutations",
+      "Diseases": "Diseases",
+      "Biography": "Biography",
+      "GMNotes": "GM Notes",
+      "Description": "Description",
+      "PersonalAmbition": "Personal Ambition",
+      "PartyAmbition": "Party Ambition",
+      "Age": "Age",
+      "Height": "Height",
+      "Eyes": "Eyes",
+      "Hair": "Hair",
+      "Equipped": "Equipped",
+      "Worn": "Worn",
+      "ToChat": "Post to chat",
+      "Edit": "Edit",
+      "Delete": "Delete",
+      "DeleteConfirm": "Delete {name}?",
+      "NewItem": "New {type}"
+    },
+    "Item": {
+      "Qualities": "Qualities & Flaws",
+      "Quantity": "Qty",
+      "Enc": "Enc",
+      "Price": "Price",
+      "Availability": "Availability",
+      "Page": "Rulebook p."
+    },
+    "Weapon": {
+      "Kind": "Kind",
+      "melee": "Melee",
+      "ranged": "Ranged",
+      "ammunition": "Ammunition",
+      "Group": "Group",
+      "Reach": "Reach",
+      "Range": "Range",
+      "ReachRange": "Reach/Range",
+      "Damage": "Damage",
+      "Damaged": "Weapon damage taken",
+      "TwoHanded": "Two-handed",
+      "Offhand": "Off-hand",
+      "SkillOverride": "Fixed attack value (NPC)",
+      "Ammunition": "Ammunition"
+    },
+    "Armour": {
+      "Group": "Group",
+      "Locations": "Locations"
+    },
+    "Skill": {
+      "Advanced": "Advanced",
+      "Grouped": "Grouped",
+      "Specialisation": "Specialisation",
+      "Specialisations": "Specialisations"
+    },
+    "Talent": {
+      "Taken": "Taken",
+      "Multiple": "Can be taken multiple times",
+      "Tests": "Improves"
+    },
+    "Trait": {
+      "Rating": "Rating"
+    },
+    "Spell": {
+      "Lore": "Lore",
+      "Type": "Type",
+      "Range": "Range",
+      "Target": "Target",
+      "Duration": "Duration",
+      "MagicMissile": "Magic missile",
+      "Memorised": "Memorised"
+    },
+    "Prayer": {
+      "Gods": "Gods"
+    },
+    "Critical": {
+      "Healed": "Healed"
+    },
+    "Injury": {
+      "Permanent": "Permanent"
+    },
+    "Mutation": {
+      "Kind": "Kind",
+      "physical": "Physical",
+      "mental": "Mental"
+    },
+    "Disease": {
+      "Contraction": "Contraction",
+      "Incubation": "Incubation",
+      "Symptoms": "Symptoms"
+    },
+    "Trapping": {
+      "Category": "Category"
+    },
+    "Career": {
+      "Level": "Level",
+      "Class": "Class",
+      "Current": "Current",
+      "Species": "Species",
+      "MakeCurrent": "Make this your current Career",
+      "Hint": "Characteristics, Skills and Talents of your Career Level and the levels below can be advanced with XP (p191).",
+      "DropHint": "Drag a Career from the Careers compendium onto this sheet.",
+      "AddSkills": "Add these Career Skills to the sheet (0 Advances)?"
+    },
+    "Species": {
+      "RollPrompt": "Roll 2d10 + Species value for each Characteristic now (p38)?",
+      "Rolled": "Characteristics rolled"
+    },
+    "XP": {
+      "Total": "Total XP",
+      "Spent": "Spent XP",
+      "Current": "Unspent"
+    },
+    "Advance": {
+      "Title": "Buy Advance",
+      "Confirm": "Spend {cost} XP on {label}?"
+    },
+    "Warn": {
+      "NoSkill": "No Skill named {skill}.",
+      "AdvancedUntrained": "{skill} is an Advanced Skill: you need at least one Advance to Test it.",
+      "CannotUseRanged": "You cannot attack with {weapon} without Advances in its Weapon Group (p166).",
+      "NoMagick": "Casting needs Language (Magick).",
+      "NoPray": "Praying needs the Pray Skill.",
+      "NoFortune": "No Fortune Points left.",
+      "NoCost": "No XP cost defined beyond the table.",
+      "NotEnoughXP": "Not enough unspent XP (needs {cost}).",
+      "ActorMissing": "The actor no longer exists.",
+      "NotOwner": "You do not own {name}; ask the GM.",
+      "TableMissing": "Roll table {table} not found in the Tables compendium.",
+      "PacksMissing": "No WFRP 5e compendiums found: install and enable the content module (wfrp5e-local-content) in this world.",
+      "AlreadyResolved": "This attack has already been resolved."
+    }
+  }
+}

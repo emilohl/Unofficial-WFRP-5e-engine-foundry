@@ -1,0 +1,17 @@
+<div class="wfrp5e test-dialog">
+  {{#if choices}}
+  <div class="form-group"><label>{{localize "WFRP5E.Dialog.Skill"}}</label>
+    <select name="choice">{{#each choices as |c|}}<option value="{{c.id}}" {{#if (eq c.id ../choice)}}selected{{/if}}>{{c.label}} ({{c.target}})</option>{{/each}}</select></div>
+  {{else}}
+  <p>{{localize "WFRP5E.Chat.Target"}}: <strong>{{target}}</strong></p>
+  {{/if}}
+  <div class="form-group"><label>{{localize "WFRP5E.Dialog.Difficulty"}}</label>
+    <select name="difficulty">{{#each difficulties as |d|}}<option value="{{d.key}}" {{#if d.selected}}selected{{/if}}>{{d.label}}</option>{{/each}}</select></div>
+  <div class="form-group"><label>{{localize "WFRP5E.Dialog.SLModifier"}}</label><input type="number" name="slModifier" value="{{slModifier}}"></div>
+  <div class="form-group"><label>{{localize "WFRP5E.Dialog.Advantage"}}</label><input type="number" name="advantage" value="{{advantage}}" min="0"></div>
+  <div class="form-group"><label>{{localize "WFRP5E.Dialog.Disadvantage"}}</label><input type="number" name="disadvantage" value="{{disadvantage}}" min="0"></div>
+  {{#if penalty}}<div class="form-group"><label>{{localize "WFRP5E.Dialog.Conditions"}} ({{penalty}} SL)</label><input type="checkbox" name="conditions" {{checked conditions}}></div>{{/if}}
+  {{#if hasFortune}}<div class="form-group"><label>{{localize "WFRP5E.Dialog.SpendFortune"}} ({{fortune}})</label><input type="checkbox" name="fortune"></div>{{/if}}
+  {{#if momentum}}{{#if choices}}<p class="hint">{{localize "WFRP5E.Dialog.MomentumHint"}}</p>{{/if}}{{/if}}
+  {{#if notes.length}}<ul class="notes">{{#each notes}}<li>{{{this}}}</li>{{/each}}</ul>{{/if}}
+</div>

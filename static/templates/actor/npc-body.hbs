@@ -1,0 +1,28 @@
+<section class="npc-body">
+  {{> wfrp5e.characteristics}}
+  {{> wfrp5e.weapons}}
+  <div class="grid-2">
+    <div>
+      <h3>{{localize "WFRP5E.Sheet.Skills"}}</h3>
+      <ul class="inline-list">
+        {{#each skills as |s|}}<li class="item draggable" data-item-id="{{s.item.id}}"><a class="rollable" data-action="rollSkill">{{s.item.name}} {{s.value}}</a> <a data-action="itemEdit"><i class="fa-solid fa-pen"></i></a></li>{{/each}}
+        {{#if editable}}<li><a data-action="itemCreate" data-type="skill"><i class="fa-solid fa-plus"></i></a></li>{{/if}}
+      </ul>
+      <h3>{{localize "WFRP5E.Sheet.Armour"}}</h3>
+      <table class="hit-locations">{{#each hitLocations as |l|}}<tr><td>{{l.label}}</td><td class="num">{{l.ap}} AP</td></tr>{{/each}}</table>
+    </div>
+    <div>
+      <h3>{{localize "WFRP5E.Sheet.Conditions"}}</h3>
+      {{> wfrp5e.conditions}}
+    </div>
+  </div>
+  {{> wfrp5e.itemList title="WFRP5E.Sheet.Traits" items=traits type="trait" detailField="rating" detailLabel="WFRP5E.Trait.Rating"}}
+  {{> wfrp5e.itemList title="WFRP5E.Sheet.Talents" items=talents type="talent"}}
+  {{> wfrp5e.itemList title="WFRP5E.Sheet.Armour" items=armour type="armour" detailField="ap" detailLabel="AP"}}
+  {{#if spells.length}}{{> wfrp5e.itemList title="WFRP5E.Sheet.Spells" items=spells type="spell" detailField="cn" detailLabel="CN" rollable=true}}{{/if}}
+  {{#if prayers.length}}{{> wfrp5e.itemList title="WFRP5E.Sheet.Prayers" items=prayers type="prayer" rollable=true}}{{/if}}
+  {{> wfrp5e.itemList title="WFRP5E.Sheet.Criticals" items=criticals type="critical" detailField="location" detailLabel="WFRP5E.Sheet.Location"}}
+  {{> wfrp5e.itemList title="WFRP5E.Sheet.Trappings" items=trappings type="trapping"}}
+  <h3>{{localize "WFRP5E.Sheet.Description"}}</h3>
+  <prose-mirror name="system.details.biography" value="{{system.details.biography}}" toggled>{{{biographyHTML}}}</prose-mirror>
+</section>

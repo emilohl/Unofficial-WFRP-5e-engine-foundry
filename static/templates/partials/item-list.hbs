@@ -1,0 +1,13 @@
+<table class="items">
+  <thead><tr><th>{{localize title}}</th>{{#if detailLabel}}<th>{{localize detailLabel}}</th>{{/if}}<th class="controls">
+    {{#if @root.editable}}<a data-action="itemCreate" data-type="{{type}}"><i class="fa-solid fa-plus"></i></a>{{/if}}</th></tr></thead>
+  <tbody>
+  {{#each items as |item|}}
+  <tr class="item draggable" data-item-id="{{item.id}}">
+    <td><a class="rollable" data-action="{{#if ../rollable}}useItem{{else}}itemChat{{/if}}"><img src="{{item.img}}" alt=""> {{item.name}}</a></td>
+    {{#if ../detailField}}<td>{{lookup item.system ../detailField}}</td>{{/if}}
+    <td class="controls">{{> wfrp5e.itemControls}}</td>
+  </tr>
+  {{/each}}
+  </tbody>
+</table>

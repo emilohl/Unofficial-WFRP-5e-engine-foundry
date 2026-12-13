@@ -1,0 +1,18 @@
+<table class="items weapons">
+  <thead><tr><th>{{localize "WFRP5E.Sheet.Weapons"}}</th><th>{{localize "WFRP5E.Weapon.Group"}}</th><th>{{localize "WFRP5E.Weapon.ReachRange"}}</th><th>{{localize "WFRP5E.Weapon.Damage"}}</th><th>{{localize "WFRP5E.Sheet.Skill"}}</th><th>{{localize "WFRP5E.Item.Qualities"}}</th><th>
+    {{#if editable}}<a data-action="itemCreate" data-type="weapon"><i class="fa-solid fa-plus"></i></a>{{/if}}</th></tr></thead>
+  <tbody>
+  {{#each weapons as |w|}}
+  <tr class="item draggable" data-item-id="{{w.item.id}}">
+    <td><a class="rollable" data-action="useItem"><img src="{{w.item.img}}" alt=""> {{w.item.name}}</a>
+      <a class="toggle {{#if w.item.system.equipped}}on{{/if}}" data-action="itemToggle" data-field="equipped" data-tooltip="WFRP5E.Sheet.Equipped"><i class="fa-solid fa-hand-fist"></i></a></td>
+    <td>{{w.item.system.group}}</td>
+    <td>{{#if w.item.system.reach}}{{w.item.system.reach}}{{else}}{{w.item.system.range}}{{/if}}</td>
+    <td>{{w.damage}} = {{w.total}}</td>
+    <td>{{w.skill}}</td>
+    <td class="qualities">{{#each w.item.system.qualities}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</td>
+    <td>{{> wfrp5e.itemControls}}</td>
+  </tr>
+  {{/each}}
+  </tbody>
+</table>

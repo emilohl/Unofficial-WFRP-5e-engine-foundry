@@ -1,0 +1,10 @@
+<div class="wfrp5e chat-card damage-card">
+  <h3>{{actor.name}}: {{result.woundsLost}} {{localize "WFRP5E.Sheet.Wounds"}}</h3>
+  <p>{{localize "WFRP5E.Weapon.Damage"}} {{damage}} − {{localize "WFRP5E.Chat.Reduction"}} {{result.reduction}} ({{location}}){{#if undamaging}} · {{localize "WFRP5E.Chat.Undamaging"}}{{/if}}</p>
+  <p>{{localize "WFRP5E.Chat.WoundsLeft"}}: {{result.remaining}}</p>
+  {{#if result.critical}}
+  <p class="crit"><strong>{{localize "WFRP5E.Chat.CriticalWound"}}</strong> (+{{result.critModifier}})</p>
+  <div class="buttons"><button type="button" data-wfrp-action="rollCrit" data-payload="{{wfrpJson critPayload}}"><i class="fa-solid fa-skull"></i> {{localize "WFRP5E.Chat.RollCritical"}} ({{location}})</button></div>
+  {{#if undamaging}}<p class="hint">{{localize "WFRP5E.Chat.UndamagingCrit"}}</p>{{/if}}
+  {{/if}}
+</div>
