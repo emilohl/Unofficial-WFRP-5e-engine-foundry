@@ -1,86 +1,89 @@
 # WFRP 5e (local): Foundry VTT system
 
-Inofficiellt spelsystem för **Warhammer Fantasy Roleplay 5th edition** i Foundry VTT **v14** (verifierat mot 14.371).
-Gränssnittet är på engelska med regelbokens termer.
+An unofficial game system for **Warhammer Fantasy Roleplay 5th Edition** in Foundry VTT **v14** (verified on 14.371).
+The interface is in English and uses the rulebook's terms.
 
-Detta repo innehåller bara **regelmotorn**: test med SL, fördel/nackdel, motståndsstrid med Momentum, sår och kritiska sår,
-tillstånd, magi, böner, korruption och XP. Inga compendium och ingen text ur regelboken ingår. Innehållet (arter, yrken,
-färdigheter, talanger, utrustning, besvärjelser, tabeller och bestiarium) är upphovsrättsskyddat och måste läggas in
-separat från din egen bok, se [Vad som saknas](#vad-som-saknas-och-vad-du-behöver).
+This repository contains only the **rules engine**: Tests with SL, Advantage/Disadvantage, opposed combat with Momentum,
+Wounds and Critical Wounds, Conditions, magic, prayers, corruption and XP. It includes no compendiums and no text from the
+rulebook. The content (species, careers, skills, talents, equipment, spells, tables and bestiary) is copyrighted and must
+be added separately from your own copy of the book; see [What is missing](#what-is-missing-and-what-you-need).
 
 *Warhammer Fantasy Roleplay is a trademark of Games Workshop; the 5th edition is published by Cubicle 7.
 This project is not affiliated with or endorsed by them.*
 
-Koden är licensierad under [MIT](LICENSE). Licensen gäller bara koden i detta repo, inte regelbokens text eller varumärken.
+The code is licensed under [MIT](LICENSE). The licence covers only the code in this repository, not the rulebook's text
+or trademarks.
 
-## Vad som saknas, och vad du behöver
-Repot är **bara motorn**. Inget innehåll ur regelboken följer med: inga compendium, inga färdigheter, talanger, yrken,
-arter, vapen, rustningar, besvärjelser, böner, sjukdomar, varelser eller slumptabeller. För att spela behöver du:
+## What is missing, and what you need
+This repository is **the engine only**. No rulebook content is included: no compendiums, skills, talents, careers,
+species, weapons, armour, spells, prayers, diseases, creatures or roll tables. To play you need:
 
-1. **Foundry VTT v14** (testat mot build 14.371) och en egen licens.
-2. **Ett eget exemplar av WFRP 5th Edition** (Cubicle 7). Allt innehåll matas in därifrån.
-3. **Innehållet i Foundry**, på ett av två sätt:
-   - *Manuellt:* skapa Items (Skill, Talent, Career, Weapon …), aktörer och RollTables själv i världen. Formulären
-     har fält för allt som motorn räknar med.
-   - *Som innehållsmodul:* en egen privat modul med id `wfrp5e-local-content` och compendium enligt tabellen nedan.
-     Motorn letar automatiskt efter dem. En sådan modul får inte publiceras, eftersom den innehåller bokens text.
+1. **Foundry VTT v14** (tested on build 14.371) and your own licence.
+2. **Your own copy of WFRP 5th Edition** (Cubicle 7). All content is entered from it.
+3. **The content in Foundry**, in one of two ways:
+   - *By hand:* create Items (Skill, Talent, Career, Weapon …), Actors and RollTables yourself in your world. The sheets
+     have fields for everything the engine uses.
+   - *As a content module:* your own private module with the id `wfrp5e-local-content` and compendiums as in the table
+     below. The engine finds them automatically. Do not publish such a module, since it contains the book's text.
 
-| Compendium (namn) | Typ | Används till |
+| Compendium (name) | Type | Used for |
 |---|---|---|
-| `skills` | Item (skill) | Grundfärdigheterna som läggs in på nya rollpersoner, och yrkets färdigheter när ett yrke dras in. Matchas på namn, t.ex. `Athletics`, `Melee`, `Stealth`. |
-| `tables` | RollTable | Knapparna för kritiska sår, Oops!, Misfire, miscast och Wrath. Varje tabell behöver flaggan `flags.wfrp5e-local.tableId` med ett av id:na `critHead`, `critArm`, `critBody`, `critLeg`, `oops`, `misfire`, `minorMiscast`, `majorMiscast`, `wrath`. |
-| övriga | valfritt | Talanger, yrken, utrustning, besvärjelser osv. dras från valfritt compendium eller från världens Items. |
+| `skills` | Item (skill) | The Basic Skills added to new characters, and a career's skills when a career is dropped on a sheet. Matched by name, e.g. `Athletics`, `Melee`, `Stealth`. |
+| `tables` | RollTable | The buttons for Critical Wounds, Oops!, Misfire, miscasts and Wrath. Each table needs the flag `flags.wfrp5e-local.tableId` set to one of `critHead`, `critArm`, `critBody`, `critLeg`, `oops`, `misfire`, `minorMiscast`, `majorMiscast`, `wrath`. |
+| others | optional | Talents, careers, equipment, spells etc. can be dragged from any compendium or from the world's Items. |
 
-**Det här fungerar utan innehåll:** egenskaper, test med SL, fördel/nackdel, Fortune-omslag, initiativ,
-motståndsstrid med vapen du skapar själv, träffområde, skada, Momentum, tillstånd, kanalisering och kastning av
-besvärjelser du skapar, böner med Sin, korruption och XP-köp.
+**Works without content:** characteristics, Tests with SL, Advantage/Disadvantage, Fortune rerolls, initiative, opposed
+combat with weapons you create, hit locations, damage, Momentum, Conditions, channelling and casting spells you create,
+prayers with Sin, corruption and buying advances with XP.
 
-**Det här fungerar inte utan innehåll:** nya rollpersoner får inga grundfärdigheter automatiskt, yrken lägger inte
-in färdigheter, och tabellknapparna (kritiska sår, Oops!, miscast, Wrath) visar en varning i stället för att slå.
-Spelledaren får en varning när världen startas om `skills` saknas.
+**Does not work without content:** new characters get no Basic Skills automatically, careers do not add their skills, and
+the table buttons (Critical Wounds, Oops!, miscasts, Wrath) show a warning instead of rolling. The GM gets a warning when
+the world starts if `skills` is missing.
 
-## Installera
-1. Hämta den senaste releasen (**Game Systems → Install System**) med manifest-URL:en:
+## Installation
+1. Install the latest release (**Game Systems → Install System**) with the manifest URL:
    ```
    https://github.com/emilohl/WHRP-5e-engine-foundry/releases/latest/download/system.json
    ```
-   Eller bygg själv med `npm run zip` och packa upp `dist/wfrp5e-local.zip` i `Data/systems/` (stoppa Foundry först).
-2. Installera ditt innehåll, t.ex. en egen innehållsmodul i `Data/modules/`.
-3. Skapa en värld med **WFRP 5e (local)** och aktivera innehållsmodulen under **Manage Modules**.
+   Or build it yourself with `npm run zip` and unzip `dist/wfrp5e-local.zip` into `Data/systems/` (stop Foundry first).
+2. Install your content, e.g. your own content module in `Data/modules/`.
+3. Create a world with **WFRP 5e (local)** and enable the content module under **Manage Modules**.
 
-Uppdateringar hämtas som för andra system: **Game Systems → Update**.
+Updates work as for any other system: **Game Systems → Update**.
 
-## Repo-struktur (som foundryvtt/pf2e)
+## Repository layout (as in foundryvtt/pf2e)
 ```
 system.json            manifest (id, version, url, manifest, download)
 src/                   JavaScript: wfrp5e.mjs + module/ (rules/, data/, documents/, apps/, chat/, dice/)
-static/                lang/, templates/, styles/  (kopieras oförändrade till bygget)
-build/                 build-system.mjs (→ dist/), check.mjs (statiska kontroller)
-tests/                 node:test för regelmotorn (bokens exempel och kantfall)
-.github/workflows/     ci.yml (test vid push), release.yml (bygger och släpper system.zip + system.json)
+static/                lang/, templates/, styles/  (copied unchanged into the build)
+build/                 build-system.mjs (→ dist/), check.mjs (static checks)
+tests/                 node:test for the rules engine (rulebook examples and edge cases)
+.github/workflows/     ci.yml (tests on push), release.yml (builds and releases system.zip + system.json)
 ```
 
-## Utveckling
+## Development
+Requires Node 20 or later. Run `npm ci` once to install the development dependency (Handlebars, used by the checks).
 ```
-npm test          # regeltester
-npm run check     # syntax, importer, mallar, partials, i18n-nycklar och manifest
+npm test          # rules tests
+npm run check     # syntax, imports, templates, partials, i18n keys and manifest
 npm run build     # dist/system/ + dist/system.zip + dist/system.json
+npm run zip       # tests + checks + dist/wfrp5e-local.zip for manual install
 ```
-Inga beroenden behövs, bara Node 20 eller senare.
 
-## Släppa en ny version
-1. Höj `version` i `system.json` (t.ex. 0.1.0 → 0.1.1) och pusha.
-2. Under GitHub **Actions → System Release → Run workflow**. Arbetsflödet testar och bygger, och skapar releasen
-   `v<version>` med `system.json` och `system.zip`. URL:erna sätts automatiskt från repots namn.
-3. I Foundry: **Update** på systemet.
+## Releasing a new version
+1. Bump `version` in `system.json` (e.g. 0.1.0 → 0.1.1) and push.
+2. On GitHub, go to **Actions → System Release → Run workflow**. The workflow tests and builds, then creates the release
+   `v<version>` with `system.json` and `system.zip`. The URLs are set automatically from the repository name.
+3. In Foundry: **Update** the system.
 
-## Så används systemet
-- **Slag:** klicka på en egenskap eller färdighet. Dialogen har svårighet (SL), modifierare, fördel/nackdel,
-  tillståndsavdrag och Fortune. Shift-klick hoppar över dialogen. *Reroll (Fortune)* finns på varje kort.
-- **Närstrid:** markera målet och klicka på vapnet. Försvararen klickar **Defend**. Kortet räknar ut vinnaren,
-  träffområdet, skadan och Momentum. **Apply Damage** drar TB och AP och föreslår ett kritiskt sår vid överskjutande skada.
-- **Tillstånd:** +/− på formuläret eller tokenens HUD (vänsterklick +1, högerklick −1). Rundslutet hanterar
-  Bleeding, Poisoned, Ablaze, Stunned och Broken.
-- **Magi och böner:** kanalisering, CN, överkastning, rustningsavdrag, miscast, Sin och Wrath sköts automatiskt.
-- **Rollperson:** grundfärdigheterna läggs in automatiskt (kräver compendiet `skills`). Dra in en art (frågar om 2d10-slag) och ett yrke
-  (sätter status och lägger in yrkets färdigheter). ⊕ köper Advances med XP.
+## Using the system
+- **Tests:** click a characteristic or skill. The dialog has difficulty (SL), modifiers, Advantage/Disadvantage,
+  Condition penalties and Fortune. Shift-click skips the dialog. *Reroll (Fortune)* is available on every card.
+- **Melee:** target the opponent and click the weapon. The defender clicks **Defend**. The card works out the winner,
+  hit location, damage and Momentum. **Apply Damage** subtracts TB and AP and offers a Critical Wound on excess damage.
+- **Conditions:** +/− on the sheet or the token HUD (left-click +1, right-click −1). The end of the round handles
+  Bleeding, Poisoned, Ablaze, Stunned and Broken.
+- **Magic and prayers:** channelling, CN, overcasting, armour penalties, miscasts, Sin and Wrath are handled automatically.
+- **Characters:** Basic Skills are added automatically (requires the `skills` compendium). Drop a species on the sheet
+  (offers to roll 2d10 for characteristics) and a career (sets status and adds the career's skills). ⊕ buys Advances
+  with XP.
