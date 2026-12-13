@@ -5,31 +5,50 @@ Gränssnittet är på engelska med regelbokens termer.
 
 Detta repo innehåller bara **regelmotorn**: test med SL, fördel/nackdel, motståndsstrid med Momentum, sår och kritiska sår,
 tillstånd, magi, böner, korruption och XP. Inga compendium och ingen text ur regelboken ingår. Innehållet (arter, yrken,
-färdigheter, talanger, utrustning, besvärjelser, tabeller och bestiarium) är upphovsrättsskyddat och installeras separat
-som en privat modul, `wfrp5e-local-content`, som du bygger från din egen bok.
+färdigheter, talanger, utrustning, besvärjelser, tabeller och bestiarium) är upphovsrättsskyddat och måste läggas in
+separat från din egen bok, se [Vad som saknas](#vad-som-saknas-och-vad-du-behöver).
 
 *Warhammer Fantasy Roleplay is a trademark of Games Workshop; the 5th edition is published by Cubicle 7.
 This project is not affiliated with or endorsed by them.*
 
 Koden är licensierad under [MIT](LICENSE). Licensen gäller bara koden i detta repo, inte regelbokens text eller varumärken.
 
-## Installera med zip-filer (rekommenderas)
-1. Bygg filerna: `npm run zip` här, och `npm run build` i `foundry-wfrp5e-content/`.
-2. Stoppa Foundry. Packa upp `dist/wfrp5e-local.zip` i `Data/systems/` och
-   `wfrp5e-local-content.zip` i `Data/modules/`.
-3. Starta Foundry, skapa en värld med **WFRP 5e (local)** och aktivera modulen under **Manage Modules**.
-4. För en ny version packar du upp den nya zip-filen över den gamla mappen (stoppa Foundry först).
+## Vad som saknas, och vad du behöver
+Repot är **bara motorn**. Inget innehåll ur regelboken följer med: inga compendium, inga färdigheter, talanger, yrken,
+arter, vapen, rustningar, besvärjelser, böner, sjukdomar, varelser eller slumptabeller. För att spela behöver du:
 
-## Installera via GitHub (alternativ)
-1. **Game Systems → Install System**, och klistra in manifest-URL:en längst ner:
+1. **Foundry VTT v14** (testat mot build 14.371) och en egen licens.
+2. **Ett eget exemplar av WFRP 5th Edition** (Cubicle 7). Allt innehåll matas in därifrån.
+3. **Innehållet i Foundry**, på ett av två sätt:
+   - *Manuellt:* skapa Items (Skill, Talent, Career, Weapon …), aktörer och RollTables själv i världen. Formulären
+     har fält för allt som motorn räknar med.
+   - *Som innehållsmodul:* en egen privat modul med id `wfrp5e-local-content` och compendium enligt tabellen nedan.
+     Motorn letar automatiskt efter dem. En sådan modul får inte publiceras, eftersom den innehåller bokens text.
+
+| Compendium (namn) | Typ | Används till |
+|---|---|---|
+| `skills` | Item (skill) | Grundfärdigheterna som läggs in på nya rollpersoner, och yrkets färdigheter när ett yrke dras in. Matchas på namn, t.ex. `Athletics`, `Melee`, `Stealth`. |
+| `tables` | RollTable | Knapparna för kritiska sår, Oops!, Misfire, miscast och Wrath. Varje tabell behöver flaggan `flags.wfrp5e-local.tableId` med ett av id:na `critHead`, `critArm`, `critBody`, `critLeg`, `oops`, `misfire`, `minorMiscast`, `majorMiscast`, `wrath`. |
+| övriga | valfritt | Talanger, yrken, utrustning, besvärjelser osv. dras från valfritt compendium eller från världens Items. |
+
+**Det här fungerar utan innehåll:** egenskaper, test med SL, fördel/nackdel, Fortune-omslag, initiativ,
+motståndsstrid med vapen du skapar själv, träffområde, skada, Momentum, tillstånd, kanalisering och kastning av
+besvärjelser du skapar, böner med Sin, korruption och XP-köp.
+
+**Det här fungerar inte utan innehåll:** nya rollpersoner får inga grundfärdigheter automatiskt, yrken lägger inte
+in färdigheter, och tabellknapparna (kritiska sår, Oops!, miscast, Wrath) visar en varning i stället för att slå.
+Spelledaren får en varning när världen startas om `skills` saknas.
+
+## Installera
+1. Hämta den senaste releasen (**Game Systems → Install System**) med manifest-URL:en:
    ```
    https://github.com/emilohl/WHRP-5e-engine-foundry/releases/latest/download/system.json
    ```
-2. Installera innehållsmodulen: packa upp `wfrp5e-local-content.zip` i `Data/modules/`.
-3. Skapa en värld med **WFRP 5e (local)** och aktivera modulen under **Manage Modules**.
+   Eller bygg själv med `npm run zip` och packa upp `dist/wfrp5e-local.zip` i `Data/systems/` (stoppa Foundry först).
+2. Installera ditt innehåll, t.ex. en egen innehållsmodul i `Data/modules/`.
+3. Skapa en värld med **WFRP 5e (local)** och aktivera innehållsmodulen under **Manage Modules**.
 
-Uppdateringar hämtas på samma sätt som för pf2e: **Game Systems → Update**. Foundry läser `manifest` ur den
-senaste releasen.
+Uppdateringar hämtas som för andra system: **Game Systems → Update**.
 
 ## Repo-struktur (som foundryvtt/pf2e)
 ```
@@ -63,5 +82,5 @@ Inga beroenden behövs, bara Node 20 eller senare.
 - **Tillstånd:** +/− på formuläret eller tokenens HUD (vänsterklick +1, högerklick −1). Rundslutet hanterar
   Bleeding, Poisoned, Ablaze, Stunned och Broken.
 - **Magi och böner:** kanalisering, CN, överkastning, rustningsavdrag, miscast, Sin och Wrath sköts automatiskt.
-- **Rollperson:** grundfärdigheterna läggs in automatiskt. Dra in en art (frågar om 2d10-slag) och ett yrke
+- **Rollperson:** grundfärdigheterna läggs in automatiskt (kräver compendiet `skills`). Dra in en art (frågar om 2d10-slag) och ett yrke
   (sätter status och lägger in yrkets färdigheter). ⊕ köper Advances med XP.
